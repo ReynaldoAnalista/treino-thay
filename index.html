@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Emagrecimento - Mulher 40+</title>
+    <style>
+        :root {
+            --primary: #ff4081; /* Rosa vibrante */
+            --secondary: #333;
+            --bg: #f4f4f9;
+            --card-bg: #ffffff;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--secondary); margin: 0; padding: 20px; }
+        h1, h2 { text-align: center; color: var(--secondary); }
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        /* Abas de Navegação */
+        .tabs { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; margin-bottom: 20px; }
+        .tab-btn {
+            padding: 10px 20px; border: none; background: #ddd; cursor: pointer;
+            border-radius: 20px; font-weight: bold; transition: 0.3s;
+        }
+        .tab-btn.active { background: var(--primary); color: white; }
+        
+        /* Conteúdo das Abas */
+        .day-content { display: none; animation: fadeIn 0.5s; }
+        .day-content.active { display: block; }
+        
+        /* Cards de Exercício */
+        .exercise-card {
+            background: var(--card-bg); padding: 15px; margin-bottom: 15px;
+            border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex; align-items: center; gap: 15px;
+        }
+        .exercise-img {
+            width: 100px; height: 100px; background: #eee; border-radius: 8px;
+            object-fit: cover; flex-shrink: 0; cursor: pointer; transition: transform 0.2s;
+        }
+        .exercise-img:hover { transform: scale(1.05); }
+        .exercise-info { flex-grow: 1; }
+        .exercise-name { font-weight: bold; font-size: 1.1em; display: block; }
+        .exercise-details { font-size: 0.9em; color: #666; }
+        
+        /* Checkbox customizado */
+        .check-container { position: relative; cursor: pointer; user-select: none; }
+        .check-container input { opacity: 0; cursor: pointer; height: 0; width: 0; }
+        .checkmark {
+            height: 30px; width: 30px; background-color: #eee; border-radius: 50%;
+            display: inline-block; position: relative;
+        }
+        .check-container input:checked ~ .checkmark { background-color: var(--primary); }
+        .checkmark:after {
+            content: ""; position: absolute; display: none;
+            left: 11px; top: 7px; width: 6px; height: 12px;
+            border: solid white; border-width: 0 3px 3px 0; transform: rotate(45deg);
+        }
+        .check-container input:checked ~ .checkmark:after { display: block; }
+
+        /* Barra de Progresso */
+        .progress-container { background: #ddd; border-radius: 10px; height: 20px; margin: 20px 0; overflow: hidden; }
+        .progress-bar { height: 100%; background: var(--primary); width: 0%; transition: 0.5s; text-align: center; color: white; font-size: 12px; line-height: 20px; }
+
+        /* Estilos da Modal */
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center;
+        }
+        .modal-content { max-width: 90%; max-height: 90%; border-radius: 10px; box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+        .close-modal {
+            position: absolute; top: 20px; right: 30px; color: white; font-size: 40px;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .close-modal:hover { color: var(--primary); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Plano Mensal - Foco Emagrecimento</h1>
+    <p style="text-align:center;">Semana 1: Base Metabólica (12-15 Reps | 45-60s Descanso)</p>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openDay('segunda')">Segunda</button>
+        <button class="tab-btn" onclick="openDay('terca')">Terça</button>
+        <button class="tab-btn" onclick="openDay('quarta')">Quarta</button>
+        <button class="tab-btn" onclick="openDay('quinta')">Quinta</button>
+        <button class="tab-btn" onclick="openDay('sexta')">Sexta</button>
+    </div>
+
+    <div id="segunda" class="day-content active">
+        <h2>Segunda: Pernas + HIIT</h2>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/SPVKbiJxUufbHFHJ.jpg" alt="Agachamento" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info">
+                <span class="exercise-name">Smith Agachamento</span>
+                <span class="exercise-details">4 séries x 12 repetições</span>
+            </div>
+            <label class="check-container">
+                <input type="checkbox" onchange="saveProgress()" id="seg_ex1">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/aoXXouByGlLCFkUU.png" alt="Cadeira Extensora" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info">
+                <span class="exercise-name">Cadeira Extensora</span>
+                <span class="exercise-details">3 séries x 15 repetições</span>
+            </div>
+            <label class="check-container">
+                <input type="checkbox" onchange="saveProgress()" id="seg_ex2">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/RyLsYmxXXGTEXoBX.jpg" alt="Cadeira Adutora" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info">
+                <span class="exercise-name">Cadeira Adutora</span>
+                <span class="exercise-details">3 séries x 15 repetições</span>
+            </div>
+            <label class="check-container">
+                <input type="checkbox" onchange="saveProgress()" id="seg_ex3">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/gVHYYJBRFZswcdqm.jpg" alt="Passada Halteres" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info">
+                <span class="exercise-name">Passada com Halteres</span>
+                <span class="exercise-details">3 séries x 12 (cada perna)</span>
+            </div>
+            <label class="check-container">
+                <input type="checkbox" onchange="saveProgress()" id="seg_ex4">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/mNmHaaYqrROyNXIM.jpg" alt="Panturrilha" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info">
+                <span class="exercise-name">Panturrilha Sentada</span>
+                <span class="exercise-details">3 séries x 15 repetições</span>
+            </div>
+            <label class="check-container">
+                <input type="checkbox" onchange="saveProgress()" id="seg_ex5">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+        <div class="exercise-card" style="border: 2px solid #ff9800;">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/XtJlPxIOQMAGWsIc.jpg" alt="HIIT Esteira" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info">
+                <span class="exercise-name">🔥 HIIT Esteira</span>
+                <span class="exercise-details">15 min total (30s corrida / 1min caminhada)</span>
+            </div>
+            <label class="check-container">
+                <input type="checkbox" onchange="saveProgress()" id="seg_ex6">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+    </div>
+
+    <div id="terca" class="day-content">
+        <h2>Terça: Superiores + Core</h2>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/zOpEpkIVtolkPsHy.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Supino Barra</span><span class="exercise-details">4x12</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex1"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/ludDiiQHmGwhySth.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Supino Inclinado Halteres</span><span class="exercise-details">3x12</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex2"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/HAgvsNbVsqjMTjRr.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Elevação Lateral</span><span class="exercise-details">3x15</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex3"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/rAQoOlQwtEUotOmK.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Tríceps Polia</span><span class="exercise-details">3x15</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex4"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/eCeQluvcjXeoQCeI.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Mergulho Assistido</span><span class="exercise-details">3x10</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex5"><span class="checkmark"></span></label>
+        </div>
+        <h3>Core (Abdômen)</h3>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/xGaIdwroERqzaIcO.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Prancha</span><span class="exercise-details">3x30s</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex6"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/zHdoPDzuxywQcrdI.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Abdominal Polia</span><span class="exercise-details">3x15</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex7"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/yMRuHKrnhKZDatYV.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Rodinha Abdominal</span><span class="exercise-details">3x8-10</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex8"><span class="checkmark"></span></label>
+        </div>
+    </div>
+
+    <div id="quarta" class="day-content">
+        <h2>Quarta: Cardio Metabólico</h2>
+        <p>Escolha UMA das opções abaixo:</p>
+        <div class="exercise-card" style="border: 2px solid #00bcd4;">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/qPymFgxRMcZCgAaq.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info">
+                <span class="exercise-name">Opção A: Bike</span>
+                <span class="exercise-details">30 min intervalado moderado</span>
+            </div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qua_op1"><span class="checkmark"></span></label>
+        </div>
+        <h3>OU Opção B: Circuito (4 voltas)</h3>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/auLBaToLDPGHfKgM.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Kettlebell Swing</span><span class="exercise-details">15 reps</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qua_cir1"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/fcALaCjIsaBXTFpL.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Step Rápido</span><span class="exercise-details">20 reps</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qua_cir2"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/csPwumRzOYnFjzNh.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Burpee Adaptado</span><span class="exercise-details">10 reps</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qua_cir3"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/biEYHixhWxLUlsVH.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Agachamento Bosu</span><span class="exercise-details">15 reps</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qua_cir4"><span class="checkmark"></span></label>
+        </div>
+    </div>
+
+    <div id="quinta" class="day-content">
+        <h2>Quinta: Posterior + HIIT</h2>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/LkyVOrqEtefXJmAC.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Stiff com Halteres</span><span class="exercise-details">4x12</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qui_ex1"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/bwFAAEoRFszkSUng.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Cadeira Flexora</span><span class="exercise-details">4x15</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qui_ex2"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/aDWnHEzhDFVVuttO.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Elevação Pélvica Smith</span><span class="exercise-details">4x12</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qui_ex3"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/pgVcToLHaNYYIqNL.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Cadeira Abdutora</span><span class="exercise-details">3x15</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qui_ex4"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card" style="border: 2px solid #ff9800;">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/atajMqrBvTxJWkhh.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">🔥 HIIT Bike</span><span class="exercise-details">15 min (20s forte / 1min leve)</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qui_ex5"><span class="checkmark"></span></label>
+        </div>
+    </div>
+
+    <div id="sexta" class="day-content">
+        <h2>Sexta: Costas + Bíceps + Funcional</h2>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/NWoEhFOjvCBcvqiT.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Puxada Alta</span><span class="exercise-details">4x12</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_ex1"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/KHActsVqcloBHEKN.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Remada Baixa</span><span class="exercise-details">3x12</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_ex2"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/YUyzBYgTxNNaihLJ.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Remada Curvada</span><span class="exercise-details">3x12</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_ex3"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/FHjptUkzoRJNheaW.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Rosca Scott</span><span class="exercise-details">3x12</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_ex4"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/oJsYPpltRVhStbat.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Rosca Alternada</span><span class="exercise-details">3x12</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_ex5"><span class="checkmark"></span></label>
+        </div>
+        <h3>Finalizador</h3>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/auLBaToLDPGHfKgM.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Kettlebell Swing</span><span class="exercise-details">3x20</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_fin1"><span class="checkmark"></span></label>
+        </div>
+        <div class="exercise-card">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/CNivbbzQDGGiKzbH.jpg" class="exercise-img" onclick="zoomImage(this.src)">
+            <div class="exercise-info"><span class="exercise-name">Prancha Lateral</span><span class="exercise-details">3x30s</span></div>
+            <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_fin2"><span class="checkmark"></span></label>
+        </div>
+    </div>
+</div>
+
+<!-- Estrutura da Modal -->
+<div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="imgExpanded">
+</div>
+
+<script>
+    // Funções da Modal
+    function zoomImage(src) {
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('imgExpanded');
+        modal.style.display = "flex";
+        modalImg.src = src;
+    }
+
+    function closeModal() {
+        document.getElementById('imageModal').style.display = "none";
+    }
+
+    // Função para alternar abas
+    function openDay(dayId) {
+        document.querySelectorAll('.day-content').forEach(div => div.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(dayId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // Sistema de salvamento
+    function saveProgress() {
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        let checkedCount = 0;
+        checkboxes.forEach(chk => {
+            localStorage.setItem(chk.id, chk.checked);
+            if(chk.checked) checkedCount++;
+        });
+        
+        // Atualiza barra de progresso
+        const total = checkboxes.length;
+        const percentage = Math.round((checkedCount / total) * 100);
+        document.getElementById('progressBar').style.width = percentage + '%';
+        document.getElementById('progressBar').innerText = percentage + '% Concluído';
+    }
+
+    // Carregar dados salvos ao abrir
+    window.onload = function() {
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(chk => {
+            const saved = localStorage.getItem(chk.id);
+            if (saved === 'true') {
+                chk.checked = true;
+            }
+        });
+        saveProgress(); // Atualiza a barra visualmente
+    }
+</script>
+
+</body>
+</html>

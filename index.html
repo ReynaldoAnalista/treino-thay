@@ -10,13 +10,14 @@
             --secondary: #333;
             --bg: #f4f4f9;
             --card-bg: #ffffff;
+            --youtube: #ff0000;
         }
         body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--secondary); margin: 0; padding: 20px; }
         h1, h2 { text-align: center; color: var(--secondary); }
         .container { max-width: 800px; margin: 0 auto; }
         
         /* Abas de Navegação */
-        .tabs { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; margin-bottom: 20px; }
+        .tabs { display: flex; justify: center; gap: 5px; flex-wrap: wrap; margin-bottom: 20px; }
         .tab-btn {
             padding: 10px 20px; border: none; background: #ddd; cursor: pointer;
             border-radius: 20px; font-weight: bold; transition: 0.3s;
@@ -42,6 +43,15 @@
         .exercise-name { font-weight: bold; font-size: 1.1em; display: block; }
         .exercise-details { font-size: 0.9em; color: #666; }
         
+        /* Botão Play YouTube */
+        .play-btn {
+            background: var(--youtube); color: white; border: none; width: 40px; height: 40px;
+            border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            text-decoration: none; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .play-btn:hover { background: #cc0000; transform: scale(1.1); }
+        .play-icon { width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 12px solid white; margin-left: 4px; }
+
         /* Checkbox customizado */
         .check-container { position: relative; cursor: pointer; user-select: none; }
         .check-container input { opacity: 0; cursor: pointer; height: 0; width: 0; }
@@ -102,6 +112,7 @@
                 <span class="exercise-name">Smith Agachamento</span>
                 <span class="exercise-details">4 séries x 12 repetições</span>
             </div>
+            <a href="https://www.youtube.com/watch?v=piW3CSOV3pw" target="_blank" class="play-btn" title="Ver vídeo no YouTube"><div class="play-icon"></div></a>
             <label class="check-container">
                 <input type="checkbox" onchange="saveProgress()" id="seg_ex1">
                 <span class="checkmark"></span>
@@ -113,6 +124,7 @@
                 <span class="exercise-name">Cadeira Extensora</span>
                 <span class="exercise-details">3 séries x 15 repetições</span>
             </div>
+            <a href="https://www.youtube.com/watch?v=46WfkM7rRF4" target="_blank" class="play-btn" title="Ver vídeo no YouTube"><div class="play-icon"></div></a>
             <label class="check-container">
                 <input type="checkbox" onchange="saveProgress()" id="seg_ex2">
                 <span class="checkmark"></span>
@@ -124,6 +136,7 @@
                 <span class="exercise-name">Cadeira Adutora</span>
                 <span class="exercise-details">3 séries x 15 repetições</span>
             </div>
+            <a href="https://www.youtube.com/watch?v=qe750SFMNUc" target="_blank" class="play-btn" title="Ver vídeo no YouTube"><div class="play-icon"></div></a>
             <label class="check-container">
                 <input type="checkbox" onchange="saveProgress()" id="seg_ex3">
                 <span class="checkmark"></span>
@@ -135,6 +148,7 @@
                 <span class="exercise-name">Passada com Halteres</span>
                 <span class="exercise-details">3 séries x 12 (cada perna)</span>
             </div>
+            <a href="https://www.youtube.com/watch?v=9bxRdpUFW4c" target="_blank" class="play-btn" title="Ver vídeo no YouTube"><div class="play-icon"></div></a>
             <label class="check-container">
                 <input type="checkbox" onchange="saveProgress()" id="seg_ex4">
                 <span class="checkmark"></span>
@@ -146,6 +160,7 @@
                 <span class="exercise-name">Panturrilha Sentada</span>
                 <span class="exercise-details">3 séries x 15 repetições</span>
             </div>
+            <a href="https://www.youtube.com/watch?v=ATjaJcijb9w" target="_blank" class="play-btn" title="Ver vídeo no YouTube"><div class="play-icon"></div></a>
             <label class="check-container">
                 <input type="checkbox" onchange="saveProgress()" id="seg_ex5">
                 <span class="checkmark"></span>
@@ -157,6 +172,7 @@
                 <span class="exercise-name">🔥 HIIT Esteira</span>
                 <span class="exercise-details">15 min total (30s corrida / 1min caminhada)</span>
             </div>
+            <a href="https://www.youtube.com/watch?v=_MYf8eXtp6Y" target="_blank" class="play-btn" title="Ver vídeo no YouTube"><div class="play-icon"></div></a>
             <label class="check-container">
                 <input type="checkbox" onchange="saveProgress()" id="seg_ex6">
                 <span class="checkmark"></span>
@@ -169,42 +185,50 @@
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/zOpEpkIVtolkPsHy.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Supino Barra</span><span class="exercise-details">4x12</span></div>
+            <a href="https://www.youtube.com/watch?v=WwXS2TeFmeg" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex1"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/ludDiiQHmGwhySth.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Supino Inclinado Halteres</span><span class="exercise-details">3x12</span></div>
+            <a href="https://www.youtube.com/watch?v=RGeSgQmO1EU" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex2"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/HAgvsNbVsqjMTjRr.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Elevação Lateral</span><span class="exercise-details">3x15</span></div>
+            <a href="https://www.youtube.com/watch?v=X5eS54qlVpA" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex3"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/rAQoOlQwtEUotOmK.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Tríceps Polia</span><span class="exercise-details">3x15</span></div>
+            <a href="https://www.youtube.com/watch?v=BI881NpBDHs" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex4"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/eCeQluvcjXeoQCeI.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Mergulho Assistido</span><span class="exercise-details">3x10</span></div>
+            <a href="https://www.youtube.com/watch?v=0R15UkME5a8" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex5"><span class="checkmark"></span></label>
         </div>
         <h3>Core (Abdômen)</h3>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/xGaIdwroERqzaIcO.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Prancha</span><span class="exercise-details">3x30s</span></div>
+            <a href="https://www.youtube.com/watch?v=Yu0wjtD5FkU" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex6"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/zHdoPDzuxywQcrdI.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Abdominal Polia</span><span class="exercise-details">3x15</span></div>
+            <a href="https://www.youtube.com/watch?v=AO4pOT89bDE" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex7"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/yMRuHKrnhKZDatYV.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Rodinha Abdominal</span><span class="exercise-details">3x8-10</span></div>
+            <a href="https://www.youtube.com/watch?v=yxKJrB8o-2Y" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="ter_ex8"><span class="checkmark"></span></label>
         </div>
     </div>
@@ -218,27 +242,32 @@
                 <span class="exercise-name">Opção A: Bike</span>
                 <span class="exercise-details">30 min intervalado moderado</span>
             </div>
+            <a href="https://www.youtube.com/watch?v=Ham51Zl3C2g" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qua_op1"><span class="checkmark"></span></label>
         </div>
         <h3>OU Opção B: Circuito (4 voltas)</h3>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/auLBaToLDPGHfKgM.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Kettlebell Swing</span><span class="exercise-details">15 reps</span></div>
+            <a href="https://www.youtube.com/watch?v=HlMCVnPoG9k" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qua_cir1"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/fcALaCjIsaBXTFpL.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Step Rápido</span><span class="exercise-details">20 reps</span></div>
+            <a href="https://www.youtube.com/watch?v=W91JM2aMxi4" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qua_cir2"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/csPwumRzOYnFjzNh.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Burpee Adaptado</span><span class="exercise-details">10 reps</span></div>
+            <a href="https://www.youtube.com/watch?v=MKuYq5FR_CM" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qua_cir3"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/biEYHixhWxLUlsVH.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Agachamento Bosu</span><span class="exercise-details">15 reps</span></div>
+            <a href="https://www.youtube.com/watch?v=Q1TFZQK4dRo" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qua_cir4"><span class="checkmark"></span></label>
         </div>
     </div>
@@ -248,26 +277,31 @@
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/LkyVOrqEtefXJmAC.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Stiff com Halteres</span><span class="exercise-details">4x12</span></div>
+            <a href="https://www.youtube.com/watch?v=cETLf4xXYCQ" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qui_ex1"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/bwFAAEoRFszkSUng.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Cadeira Flexora</span><span class="exercise-details">4x15</span></div>
+            <a href="https://www.youtube.com/watch?v=AFG0wxXmTH4" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qui_ex2"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/aDWnHEzhDFVVuttO.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Elevação Pélvica Smith</span><span class="exercise-details">4x12</span></div>
+            <a href="https://www.youtube.com/watch?v=othUJ1jll9g" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qui_ex3"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/pgVcToLHaNYYIqNL.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Cadeira Abdutora</span><span class="exercise-details">3x15</span></div>
+            <a href="https://www.youtube.com/watch?v=ffNjbi2rvTQ" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qui_ex4"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card" style="border: 2px solid #ff9800;">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/atajMqrBvTxJWkhh.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">🔥 HIIT Bike</span><span class="exercise-details">15 min (20s forte / 1min leve)</span></div>
+            <a href="https://www.youtube.com/watch?v=uX7VosJVktw" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="qui_ex5"><span class="checkmark"></span></label>
         </div>
     </div>
@@ -277,37 +311,44 @@
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/NWoEhFOjvCBcvqiT.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Puxada Alta</span><span class="exercise-details">4x12</span></div>
+            <a href="https://www.youtube.com/watch?v=mPmfwbc_svw" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_ex1"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/KHActsVqcloBHEKN.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Remada Baixa</span><span class="exercise-details">3x12</span></div>
+            <a href="https://www.youtube.com/watch?v=S4CGKj02c0c" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_ex2"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/YUyzBYgTxNNaihLJ.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Remada Curvada</span><span class="exercise-details">3x12</span></div>
+            <a href="https://www.youtube.com/watch?v=8hmYxGeYb8I" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_ex3"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/FHjptUkzoRJNheaW.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Rosca Scott</span><span class="exercise-details">3x12</span></div>
+            <a href="https://www.youtube.com/watch?v=88R82ardJr8" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_ex4"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/oJsYPpltRVhStbat.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Rosca Alternada</span><span class="exercise-details">3x12</span></div>
+            <a href="https://www.youtube.com/watch?v=7Rr4NceOcvU" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_ex5"><span class="checkmark"></span></label>
         </div>
         <h3>Finalizador</h3>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/auLBaToLDPGHfKgM.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Kettlebell Swing</span><span class="exercise-details">3x20</span></div>
+            <a href="https://www.youtube.com/watch?v=HlMCVnPoG9k" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_fin1"><span class="checkmark"></span></label>
         </div>
         <div class="exercise-card">
             <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663028851742/CNivbbzQDGGiKzbH.jpg" class="exercise-img" onclick="zoomImage(this.src)">
             <div class="exercise-info"><span class="exercise-name">Prancha Lateral</span><span class="exercise-details">3x30s</span></div>
+            <a href="https://www.youtube.com/watch?v=RPr51FgCYbA" target="_blank" class="play-btn"><div class="play-icon"></div></a>
             <label class="check-container"><input type="checkbox" onchange="saveProgress()" id="sex_fin2"><span class="checkmark"></span></label>
         </div>
     </div>
